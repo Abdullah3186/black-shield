@@ -9,9 +9,33 @@ async function start(){
  await auth.authStateReady();
  const user=auth.currentUser|| (await signInAnonymously(auth)).user;
  if(!user.isAnonymous)return;
+ let installPending=false, reportingInstall=false;
+ try { installPending=localStorage.getItem('blackshield-install-pending')==='1'; } catch(e){}
+ async function reportInstall(){
+   if(!installPending||reportingInstall||!navigator.onLine)return;
+   reportingInstall=true;
+   try {
+     await set(ref(db,'installs/'+user.uid),true);
+     installPending=false;
+     try {
+       localStorage.setItem('blackshield-install-reported','1');
+       localStorage.removeItem('blackshield-install-pending');
+     } catch(e){}
+   } catch(e){
+     console.warn('Install tracking unavailable',e.code||'unknown');
+   } finally {
+     reportingInstall=false;
+   }
+ }
+ window.addEventListener('appinstalled',()=>{
+   try { if(localStorage.getItem('blackshield-install-reported'))return; } catch(e){}
+   installPending=true;
+   reportInstall();
+ });
  let generation=0;
  onValue(ref(db,'.info/connected'),async snap=>{
    const g=++generation;if(snap.val()!==true)return;
+   reportInstall();
    try{
      const conn=push(ref(db,'presence/'+user.uid));
      await onDisconnect(conn).remove();
