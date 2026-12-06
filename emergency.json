@@ -1,5 +1,6 @@
 {
   "enabled": true,
-  "minimumVersion": "5.0.19",
-  "message": "BLACK SHIELD — TEMPORARY MAINTENANCE\n\nWe are preparing the upcoming TGS Black Shield Model. The calculator is temporarily unavailable while development is underway.\n\nThank you for your patience. Please check back later."
+  "minimumVersion": "5.0.20",
+  "message": "SERVICE TEMPORARILY UNAVAILABLE\n\nThe official TGS BLACK SHIELD MODEL is coming soon.\n\nWe are upgrading your risk management experience.\nPlease check back later.",
+  "maintenance": true
 }
