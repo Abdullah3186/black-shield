@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BLACK SHIELD — Hybrid V5.0.18</title>
+<title>BLACK SHIELD — Hybrid V5.0.19</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#091322;color:#eaf2ff;font-family:Arial,system-ui,sans-serif}
@@ -35,14 +35,15 @@ button:hover{background:#284a72}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
 @media(max-width:680px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:15px}.wrap{padding:16px 10px}.summary b{font-size:20px}}
 @media(max-width:410px){.grid{grid-template-columns:1fr 1fr}input,select{font-size:14px}}
-[hidden]{display:none!important}.compact .wrap{max-width:480px;padding:10px}.compact .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.compact .panel{padding:12px;margin-bottom:8px}.compact .hint,.compact #profileNote{display:none}.compact td,.compact th{padding:7px}.compact .sub{margin-bottom:10px}.compact h1{font-size:20px}.compact input,.compact select{font-size:13px;padding:8px}</style>
+[hidden]{display:none!important}.compact .wrap{max-width:480px;padding:10px}.compact .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.compact .panel{padding:12px;margin-bottom:8px}.compact .hint,.compact #profileNote{display:none}.compact td,.compact th{padding:7px}.compact .sub{margin-bottom:10px}.compact h1{font-size:20px}.compact input,.compact select{font-size:13px;padding:8px}#emergencyNotice{position:fixed;inset:0;z-index:2147483647;margin:0;border:0;border-radius:0;background:#091322;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;overflow:auto}#emergencyNotice strong{font-size:clamp(24px,5vw,44px);color:#fbbf24}#emergencyText{white-space:pre-wrap;font-size:clamp(16px,3vw,22px);max-width:680px;line-height:1.7}#emergencyUpdate{font-size:16px;padding:12px 24px}body.maintenance{overflow:hidden}
+</style>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><meta name="theme-color" content="#091322"></head>
 <body>
 <main class="wrap">
 <h1>BLACK <span style="color:#65e3ad">SHIELD</span></h1>
-<p class="sub">Risk & Lot Size Calculator · Hybrid V5.0.18 · Online + Offline</p>
+<p class="sub">Risk & Lot Size Calculator · Hybrid V5.0.19 · Online + Offline</p>
 
-<aside id="announcement" class="note" hidden role="status" style="margin-bottom:14px"><strong id="announcementTitle"></strong><p id="announcementText" style="white-space:pre-wrap"></p><button id="dismissAnnouncement" type="button">Dismiss</button></aside><div class="actions" style="margin-bottom:14px"><button id="installApp" type="button">Install desktop app</button><button id="miniApp" type="button">Floating calculator</button><button id="fullApp" type="button" hidden>Full dashboard</button><button id="adminApp" type="button">Admin Dashboard</button></div><aside id="emergencyNotice" class="note" hidden style="border-color:#ff7777" role="alert"><strong>CRITICAL UPDATE REQUIRED</strong><p id="emergencyText"></p><button id="emergencyUpdate" type="button">Check for emergency update</button></aside><section class="panel">
+<aside id="announcement" class="note" hidden role="status" style="margin-bottom:14px"><strong id="announcementTitle"></strong><p id="announcementText" style="white-space:pre-wrap"></p><button id="dismissAnnouncement" type="button">Dismiss</button></aside><div class="actions" style="margin-bottom:14px"><button id="installApp" type="button">Install desktop app</button><button id="miniApp" type="button">Floating calculator</button><button id="fullApp" type="button" hidden>Full dashboard</button><button id="adminApp" type="button">Admin Dashboard</button></div><aside id="emergencyNotice" class="note" hidden style="border-color:#ff7777" role="alert"><strong>⚠ BLACK SHIELD — UNDER MAINTENANCE</strong><p id="emergencyText"></p><button id="emergencyUpdate" type="button">Check service status</button></aside><section class="panel">
   <div class="grid">
     <div><label for="balance">Account Balance ($)</label><input id="balance" type="number" min="0" step="any" value="500"></div>
     <div><label for="risk">Risk (%)</label><input id="risk" type="number" min="0" max="100" step="any" value="3"></div>
@@ -229,7 +230,7 @@ $('loadSettings').onclick=()=>{
 <script>
 (()=>{
 const status=document.getElementById('updateStatus'), button=document.getElementById('checkUpdate');
-const VERSION='5.0.18'; let reg, busy=false, reloading=false;
+const VERSION='5.0.19'; let reg, busy=false, reloading=false;
 const local=location.protocol==='file:', supported='serviceWorker' in navigator && !local && window.isSecureContext;
 function show(message){status.textContent=message;}
 async function check(manual=false){
@@ -311,7 +312,7 @@ $('exportReport').onclick=()=>{
  const c=canvas.getContext('2d');if(!c){alert('Image export is not supported in this browser.');return;}
  c.fillStyle='#091322';c.fillRect(0,0,canvas.width,canvas.height);
  c.font='bold 38px Arial';c.fillStyle='#65e3ad';c.fillText('BLACK SHIELD',40,65);
- c.font='20px Arial';c.fillStyle='#b4c5dc';c.fillText('Risk calculation report | V5.0.18',40,100);
+ c.font='20px Arial';c.fillStyle='#b4c5dc';c.fillText('Risk calculation report | V5.0.19',40,100);
  c.fillText(new Date().toLocaleString(),40,132);
  c.font='bold 25px Arial';c.fillStyle='#fff';c.fillText('Symbol: '+symbol.slice(0,40),40,180,920);
  c.font='22px Arial';c.fillText('Account: $'+$('balance').value+'   |   Risk: '+$('risk').value+'%',40,218,920);
@@ -321,16 +322,16 @@ $('exportReport').onclick=()=>{
  const foot=320+rows.length*43;c.fillStyle='#91a8c5';c.font='17px Arial';c.fillText('Estimates only. Verify broker specifications and USD conversion.',40,foot);c.fillText('Spread, commissions, slippage and swap are excluded.',40,foot+26);
  canvas.toBlob(blob=>{if(!blob){alert('Image export failed.');return;}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BLACK-SHIELD-'+symbol.replace(/[^a-z0-9_-]/gi,'_')+'-report.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);},'image/png');
 };
-const version='5.0.18';
+const version='5.0.19';
 function older(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){if(x[i]!==y[i])return x[i]<y[i];}return false;}
 function enforce(on,message){
- blocked=on;$('emergencyNotice').hidden=!on;$('emergencyText').textContent=message||'';
+ blocked=on;document.body.classList.toggle('maintenance',on);$('emergencyNotice').hidden=!on;$('emergencyText').textContent=message||'';
  document.querySelectorAll('main .panel').forEach(p=>{p.hidden=on;});
  $('miniApp').disabled=on;$('fullApp').disabled=on;$('installApp').disabled=on;
 }
 let saved=null;
 try{saved=JSON.parse(localStorage.getItem('blackshield-emergency-policy'));}catch(e){}
-function accept(p){if(!p||typeof p.enabled!=='boolean'||typeof p.minimumVersion!=='string'||!/^\d+\.\d+\.\d+$/.test(p.minimumVersion))return;enforce(p.enabled&&older(version,p.minimumVersion),String(p.message||'A critical update is required.').slice(0,1000));}
+function accept(p){if(!p||typeof p.enabled!=='boolean'||typeof p.minimumVersion!=='string'||!/^\d+\.\d+\.\d+$/.test(p.minimumVersion))return;enforce(p.enabled&&(p.maintenance===true||older(version,p.minimumVersion)),String(p.message||'A critical update is required.').slice(0,1000));}
 accept(saved);
 async function policy(){
  if(location.protocol==='file:'||!navigator.onLine)return;
