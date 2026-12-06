@@ -1,6 +1,6 @@
 {
-  "enabled": true,
+  "enabled": false,
   "minimumVersion": "5.0.20",
-  "message": "SERVICE TEMPORARILY UNAVAILABLE\n\nThe official TGS BLACK SHIELD MODEL is coming soon.\n\nWe are upgrading your risk management experience.\nPlease check back later.",
-  "maintenance": true
+  "message": "",
+  "maintenance": false
 }
