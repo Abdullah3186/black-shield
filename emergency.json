@@ -1,5 +1,5 @@
 {
-  "enabled": false,
-  "minimumVersion": "5.0.7",
-  "message": "A critical update is required. Please update BLACK SHIELD before using the calculator."
+  "enabled": true,
+  "minimumVersion": "5.0.19",
+  "message": "BLACK SHIELD — TEMPORARY MAINTENANCE\n\nWe are preparing the upcoming TGS Black Shield Model. The calculator is temporarily unavailable while development is underway.\n\nThank you for your patience. Please check back later."
 }
