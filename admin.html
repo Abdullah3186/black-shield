@@ -7,7 +7,7 @@ const app=initializeApp(config,'blackshield-admin'),auth=getAuth(app),db=getData
 let unsub=[],epoch=0;
 function clear(){epoch++;unsub.forEach(fn=>fn());unsub=[];$('metrics').hidden=true;$('online').textContent='—';$('visitors').textContent='—';$('installs').textContent='—';}
 await setPersistence(auth,inMemoryPersistence);
-$('login').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider());}catch(e){$('status').textContent='Sign-in failed: '+(e.code||'unknown');}};
+$('login').onclick=async()=>{try{const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});await signInWithPopup(auth,provider);}catch(e){$('status').textContent='Sign-in failed: '+(e.code||'unknown');}};
 $('logout').onclick=()=>signOut(auth);
 onAuthStateChanged(auth,user=>{clear();$('login').hidden=!!user;$('logout').hidden=!user;if(!user){$('status').textContent='Sign in using your authorized Google account.';return;}const g=epoch;let ready=new Set();let failed=false;
 function denied(){if(g!==epoch)return;failed=true;clear();$('status').textContent='Access denied or database rules not published. Sign out and check configuration.';}
