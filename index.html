@@ -230,7 +230,7 @@ $('loadSettings').onclick=()=>{
 <script>
 (()=>{
 const status=document.getElementById('updateStatus'), button=document.getElementById('checkUpdate');
-const VERSION='5.0.22'; let reg, busy=false, reloading=false;
+const VERSION='5.0.23'; let reg, busy=false, reloading=false;
 const local=location.protocol==='file:', supported='serviceWorker' in navigator && !local && window.isSecureContext;
 function show(message){status.textContent=message;}
 async function check(manual=false){
@@ -340,5 +340,5 @@ async function policy(){
 $('emergencyUpdate').onclick=()=>{$('checkUpdate').click();policy();};
 policy();setInterval(policy,60000);window.addEventListener('online',policy);document.addEventListener('visibilitychange',()=>{if(!document.hidden)policy();});
 })();
-</script><script type="module" src="./presence.js"></script><script>(function(){const target=Date.parse('2026-12-06T19:00:00+05:00');const clock=document.getElementById('tgsClock');const status=document.getElementById('tgsStatus');const cells=['HOURS','MINUTES','SECONDS'].map(label=>{const box=document.createElement('div');box.style.cssText='background:#111f34;border:1px solid #263b56;border-radius:10px;padding:12px 4px';const n=document.createElement('div');n.style.cssText='color:#65e3ad;font-size:clamp(22px,5vw,36px);font-weight:700;font-variant-numeric:tabular-nums';const t=document.createElement('small');t.textContent=label;box.append(n,t);clock.append(box);return n;});function tick(){const left=Math.max(0,Math.ceil((target-Date.now())/1000));[Math.floor(left/3600),Math.floor(left/60)%60,left%60].forEach((v,i)=>cells[i].textContent=String(v).padStart(2,'0'));status.textContent=left?'A new era of risk management.':'Launch time reached — awaiting official release.';}tick();setInterval(tick,1000);})();</script></body>
+</script><script type="module" src="./presence.js"></script><script>(function(){const target=Date.parse('2026-12-06T19:00:00+05:00');const clock=document.getElementById('tgsClock');const status=document.getElementById('tgsStatus');const cells=['HOURS','MINUTES','SECONDS'].map(label=>{const box=document.createElement('div');box.style.cssText='background:#111f34;border:1px solid #263b56;border-radius:10px;padding:12px 4px';const n=document.createElement('div');n.style.cssText='color:#65e3ad;font-size:clamp(22px,5vw,36px);font-weight:700;font-variant-numeric:tabular-nums';const t=document.createElement('small');t.textContent=label;box.append(n,t);clock.append(box);return n;});function tick(){const left=Math.max(0,Math.ceil((target-Date.now())/1000));[Math.floor(left/3600),Math.floor(left/60)%60,left%60].forEach((v,i)=>cells[i].textContent=String(v).padStart(2,'0'));status.textContent=left?'A new era of risk management.':'Launch time reached — awaiting official release.';}tick();setInterval(tick,1000);})();</script><a href="./support.html" style="position:fixed;bottom:16px;right:16px;z-index:50;background:#1c3655;color:#eaf2ff;border:1px solid #395778;padding:12px;border-radius:10px;text-decoration:none">Support Center</a></body>
 </html>
