@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script>(function(){try{const p=new URLSearchParams(location.search),key='blackshield-welcome-completed';if(p.get('launch')==='1'){localStorage.setItem(key,'1');p.delete('launch');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash);return;}if(p.get('mini')==='1'||window.top!==window.self)return;if(localStorage.getItem(key)==='1')return;if(['capitalguard_settings_v6','blackshield-manual-preset','blackshield-install-reported','blackshield-dismissed'].some(k=>localStorage.getItem(k)!==null)||Object.keys(localStorage).some(k=>k.startsWith('blackshield-tgs-'))){localStorage.setItem(key,'1');return;}if(navigator.onLine)location.replace('./welcome.html');}catch(e){/* Storage unavailable: allow calculator access. */}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BLACK SHIELD — Hybrid V5.0.20</title>
@@ -230,7 +230,7 @@ $('loadSettings').onclick=()=>{
 <script>
 (()=>{
 const status=document.getElementById('updateStatus'), button=document.getElementById('checkUpdate');
-const VERSION='5.0.25'; let reg, busy=false, reloading=false;
+const VERSION='5.0.26'; let reg, busy=false, reloading=false;
 const local=location.protocol==='file:', supported='serviceWorker' in navigator && !local && window.isSecureContext;
 function show(message){status.textContent=message;}
 async function check(manual=false){
