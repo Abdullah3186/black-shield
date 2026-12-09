@@ -3,7 +3,7 @@
 <head><script>(function(){try{const p=new URLSearchParams(location.search),key='blackshield-welcome-completed';if(p.get('launch')==='1'){localStorage.setItem(key,'1');p.delete('launch');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash);return;}if(p.get('mini')==='1'||window.top!==window.self)return;if(localStorage.getItem(key)==='1')return;if(['capitalguard_settings_v6','blackshield-manual-preset','blackshield-install-reported','blackshield-dismissed'].some(k=>localStorage.getItem(k)!==null)||Object.keys(localStorage).some(k=>k.startsWith('blackshield-tgs-'))){localStorage.setItem(key,'1');return;}if(navigator.onLine)location.replace('./welcome.html');}catch(e){/* Storage unavailable: allow calculator access. */}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BLACK SHIELD — Hybrid V5.0.29</title>
+<title>BLACK SHIELD — Hybrid V5.0.30</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#091322;color:#eaf2ff;font-family:Arial,system-ui,sans-serif}
@@ -41,7 +41,7 @@ button:hover{background:#284a72}
 <body><style>#bsTabs{display:flex;gap:8px;padding:12px;justify-content:center}#bsTgs{width:100%;height:calc(100dvh - 65px);border:0}body.maintenance #bsTabs,body.maintenance #bsTgs{display:none!important}body.bs-tgs main{display:none}body.bs-tgs.maintenance main{display:block}</style><div id="bsTabs"><button id="bsOriginal">Lot Size Calculator</button><button id="bsTgsTab">TGS Model</button></div><iframe id="bsTgs" title="TGS Model" hidden></iframe><script>(()=>{const f=document.getElementById('bsTgs');document.getElementById('bsOriginal').onclick=()=>{document.body.classList.remove('bs-tgs');f.hidden=true};document.getElementById('bsTgsTab').onclick=()=>{if(document.body.classList.contains('maintenance'))return;document.body.classList.add('bs-tgs');if(!f.src)f.src='./tgs.html';f.hidden=false};})();</script>
 <main class="wrap">
 <h1>BLACK <span style="color:#65e3ad">SHIELD</span></h1>
-<p class="sub">Risk & Lot Size Calculator · Hybrid V5.0.29 · Online + Offline</p>
+<p class="sub">Risk & Lot Size Calculator · Hybrid V5.0.30 · Online + Offline</p>
 
 <aside id="announcement" class="note" hidden role="status" style="margin-bottom:14px"><strong id="announcementTitle"></strong><p id="announcementText" style="white-space:pre-wrap"></p><button id="dismissAnnouncement" type="button">Dismiss</button></aside><div class="actions" style="margin-bottom:14px"><button id="installApp" type="button">Install desktop app</button><button id="miniApp" type="button">Floating calculator</button><button id="fullApp" type="button" hidden>Full dashboard</button><button id="adminApp" type="button">Admin Dashboard</button></div><aside id="emergencyNotice" class="note" hidden style="border-color:#ff7777" role="alert"><strong>⚠ BLACK SHIELD — UNDER MAINTENANCE</strong><p id="emergencyText"></p><div id="tgsLaunch" style="width:min(100%,420px);margin:12px auto 24px"><div style="color:#65e3ad;font-weight:700;letter-spacing:2px">TGS MODEL · OFFICIAL LAUNCH</div><div id="tgsClock" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0"></div><p>6 December 2026 · 7:00 PM PKT</p><p id="tgsStatus" style="color:#65e3ad"></p></div><button id="emergencyUpdate" type="button">Check service status</button></aside><section class="panel">
   <div class="grid">
@@ -230,7 +230,7 @@ $('loadSettings').onclick=()=>{
 <script>
 (()=>{
 const status=document.getElementById('updateStatus'), button=document.getElementById('checkUpdate');
-const VERSION='5.0.29'; let reg, busy=false, reloading=false;
+const VERSION='5.0.30'; let reg, busy=false, reloading=false;
 const local=location.protocol==='file:', supported='serviceWorker' in navigator && !local && window.isSecureContext;
 function show(message){status.textContent=message;}
 async function check(manual=false){
@@ -312,7 +312,7 @@ $('exportReport').onclick=()=>{
  const c=canvas.getContext('2d');if(!c){alert('Image export is not supported in this browser.');return;}
  c.fillStyle='#091322';c.fillRect(0,0,canvas.width,canvas.height);
  c.font='bold 38px Arial';c.fillStyle='#65e3ad';c.fillText('BLACK SHIELD',40,65);
- c.font='20px Arial';c.fillStyle='#b4c5dc';c.fillText('Risk calculation report | V5.0.29',40,100);
+ c.font='20px Arial';c.fillStyle='#b4c5dc';c.fillText('Risk calculation report | V5.0.30',40,100);
  c.fillText(new Date().toLocaleString(),40,132);
  c.font='bold 25px Arial';c.fillStyle='#fff';c.fillText('Symbol: '+symbol.slice(0,40),40,180,920);
  c.font='22px Arial';c.fillText('Account: $'+$('balance').value+'   |   Risk: '+$('risk').value+'%',40,218,920);
@@ -322,7 +322,7 @@ $('exportReport').onclick=()=>{
  const foot=320+rows.length*43;c.fillStyle='#91a8c5';c.font='17px Arial';c.fillText('Estimates only. Verify broker specifications and USD conversion.',40,foot);c.fillText('Spread, commissions, slippage and swap are excluded.',40,foot+26);
  canvas.toBlob(blob=>{if(!blob){alert('Image export failed.');return;}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BLACK-SHIELD-'+symbol.replace(/[^a-z0-9_-]/gi,'_')+'-report.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);},'image/png');
 };
-const version='5.0.29';
+const version='5.0.30';
 function older(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){if(x[i]!==y[i])return x[i]<y[i];}return false;}
 function enforce(on,message){
  blocked=on;document.body.classList.toggle('maintenance',on);$('emergencyNotice').hidden=!on;$('emergencyText').textContent=message||'';
