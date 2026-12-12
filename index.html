@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>(function(){try{const p=new URLSearchParams(location.search),key='blackshield-welcome-completed';if(p.get('launch')==='1'){localStorage.setItem(key,'1');p.delete('launch');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash);return;}if(p.get('mini')==='1'||window.top!==window.self)return;if(localStorage.getItem(key)==='1')return;if(['capitalguard_settings_v6','blackshield-manual-preset','blackshield-install-reported','blackshield-dismissed'].some(k=>localStorage.getItem(k)!==null)||Object.keys(localStorage).some(k=>k.startsWith('blackshield-tgs-'))){localStorage.setItem(key,'1');return;}if(navigator.onLine)location.replace('./welcome.html');}catch(e){/* Storage unavailable: allow calculator access. */}})();</script>
+<head><script>(function(){try{const p=new URLSearchParams(location.search),key='blackshield-welcome-completed';if(p.get('launch')==='1'){localStorage.setItem(key,'1');p.delete('launch');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash);return;}if(p.get('mini')==='1'||window.top!==window.self)return;if(localStorage.getItem(key)==='1')return;if(['capitalguard_settings_v6','blackshield-manual-preset','blackshield-install-reported','blackshield-dismissed'].some(k=>localStorage.getItem(k)!==null)||Object.keys(localStorage).some(k=>k.startsWith('blackshield-tgs-'))){localStorage.setItem(key,'1');return;}/* Welcome bypassed during maintenance. */}catch(e){/* Storage unavailable: allow calculator access. */}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BLACK SHIELD — Hybrid V5.0.34</title>
+<title>BLACK SHIELD — Hybrid V5.0.35</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#091322;color:#eaf2ff;font-family:Arial,system-ui,sans-serif}
@@ -16,7 +16,7 @@ label{display:block;font-size:13px;color:#a7bdd9;margin-bottom:7px}
 input,select{width:100%;background:#091729;color:white;border:1px solid #3a5373;border-radius:9px;padding:12px;font-size:16px;outline:none}
 input:focus,select:focus{border-color:#60a5fa}
 .summary{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;background:#0b1a2b;padding:16px;border-radius:12px}
-.summary b{font-size:24px;color:#65e3ad}
+.summary b{font-size:24px;color:#60a5fa}
 .summary span{color:#b4c5dc}
 .head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 h2{margin:0;font-size:19px}
@@ -40,10 +40,10 @@ button:hover{background:#284a72}
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><meta name="theme-color" content="#091322"></head>
 <body><style>#bsTabs{display:flex;gap:8px;padding:12px;justify-content:center}#bsTgs{width:100%;height:calc(100dvh - 65px);border:0}body.maintenance #bsTabs,body.maintenance #bsTgs{display:none!important}body.bs-tgs main{display:none}body.bs-tgs.maintenance main{display:block}</style><div id="bsTabs"><button id="bsOriginal">Lot Size Calculator</button><button id="bsTgsTab">TGS Model</button></div><iframe id="bsTgs" title="TGS Model" hidden></iframe><script>(()=>{const f=document.getElementById('bsTgs');document.getElementById('bsOriginal').onclick=()=>{document.body.classList.remove('bs-tgs');f.hidden=true};document.getElementById('bsTgsTab').onclick=()=>{if(document.body.classList.contains('maintenance'))return;document.body.classList.add('bs-tgs');if(!f.src)f.src='./tgs.html';f.hidden=false};})();</script>
 <main class="wrap">
-<h1>BLACK <span style="color:#65e3ad">SHIELD</span></h1>
-<p class="sub">Risk & Lot Size Calculator · Hybrid V5.0.34 · Online + Offline</p>
+<h1>BLACK <span style="color:#60a5fa">SHIELD</span></h1>
+<p class="sub">Risk & Lot Size Calculator · Hybrid V5.0.35 · Online + Offline</p>
 
-<aside id="announcement" class="note" hidden role="status" style="margin-bottom:14px"><strong id="announcementTitle"></strong><p id="announcementText" style="white-space:pre-wrap"></p><button id="dismissAnnouncement" type="button">Dismiss</button></aside><div class="actions" style="margin-bottom:14px"><button id="installApp" type="button">Install desktop app</button><button id="miniApp" type="button">Floating calculator</button><button id="fullApp" type="button" hidden>Full dashboard</button><button id="adminApp" type="button">Admin Dashboard</button></div><aside id="emergencyNotice" class="note" hidden style="border-color:#ff7777" role="alert"><strong>BLACK SHIELD — TEMPORARILY CLOSED</strong><p id="emergencyText"></p><div id="tgsLaunch" hidden style="display:none;width:min(100%,420px);margin:12px auto 24px"><div style="color:#65e3ad;font-weight:700;letter-spacing:2px">TGS MODEL · OFFICIAL LAUNCH</div><div id="tgsClock" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0"></div><p>6 December 2026 · 7:00 PM PKT</p><p id="tgsStatus" style="color:#65e3ad"></p></div><button id="emergencyUpdate" type="button">Check service status</button></aside><section class="panel">
+<aside id="announcement" class="note" hidden role="status" style="margin-bottom:14px"><strong id="announcementTitle"></strong><p id="announcementText" style="white-space:pre-wrap"></p><button id="dismissAnnouncement" type="button">Dismiss</button></aside><div class="actions" style="margin-bottom:14px"><button id="installApp" type="button">Install desktop app</button><button id="miniApp" type="button">Floating calculator</button><button id="fullApp" type="button" hidden>Full dashboard</button><button id="adminApp" type="button">Admin Dashboard</button></div><aside id="emergencyNotice" class="note" hidden style="border-color:#ff7777" role="alert"><strong>BLACK SHIELD — TEMPORARILY CLOSED</strong><p id="emergencyText"></p><div id="tgsLaunch" style="width:min(100%,420px);margin:12px auto 24px"><div style="color:#60a5fa;font-weight:700;letter-spacing:2px">BLACK SHIELD · OFFICIAL RELAUNCH</div><div id="tgsClock" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0"></div><p>14 December 2026 · 10:00 PM PKT</p><p id="tgsStatus" style="color:#60a5fa"></p></div><button id="emergencyUpdate" type="button">Check service status</button></aside><section class="panel">
   <div class="grid">
     <div><label for="balance">Account Balance ($)</label><input id="balance" type="number" min="0" step="any" value="500"></div>
     <div><label for="risk">Risk (%)</label><input id="risk" type="number" min="0" max="100" step="any" value="3"></div>
@@ -230,7 +230,7 @@ $('loadSettings').onclick=()=>{
 <script>
 (()=>{
 const status=document.getElementById('updateStatus'), button=document.getElementById('checkUpdate');
-const VERSION='5.0.34'; let reg, busy=false, reloading=false;
+const VERSION='5.0.35'; let reg, busy=false, reloading=false;
 const local=location.protocol==='file:', supported='serviceWorker' in navigator && !local && window.isSecureContext;
 function show(message){status.textContent=message;}
 async function check(manual=false){
@@ -312,7 +312,7 @@ $('exportReport').onclick=()=>{
  const c=canvas.getContext('2d');if(!c){alert('Image export is not supported in this browser.');return;}
  c.fillStyle='#091322';c.fillRect(0,0,canvas.width,canvas.height);
  c.font='bold 38px Arial';c.fillStyle='#65e3ad';c.fillText('BLACK SHIELD',40,65);
- c.font='20px Arial';c.fillStyle='#b4c5dc';c.fillText('Risk calculation report | V5.0.34',40,100);
+ c.font='20px Arial';c.fillStyle='#b4c5dc';c.fillText('Risk calculation report | V5.0.35',40,100);
  c.fillText(new Date().toLocaleString(),40,132);
  c.font='bold 25px Arial';c.fillStyle='#fff';c.fillText('Symbol: '+symbol.slice(0,40),40,180,920);
  c.font='22px Arial';c.fillText('Account: $'+$('balance').value+'   |   Risk: '+$('risk').value+'%',40,218,920);
@@ -322,7 +322,7 @@ $('exportReport').onclick=()=>{
  const foot=320+rows.length*43;c.fillStyle='#91a8c5';c.font='17px Arial';c.fillText('Estimates only. Verify broker specifications and USD conversion.',40,foot);c.fillText('Spread, commissions, slippage and swap are excluded.',40,foot+26);
  canvas.toBlob(blob=>{if(!blob){alert('Image export failed.');return;}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BLACK-SHIELD-'+symbol.replace(/[^a-z0-9_-]/gi,'_')+'-report.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);},'image/png');
 };
-const version='5.0.34';
+const version='5.0.35';
 function older(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){if(x[i]!==y[i])return x[i]<y[i];}return false;}
 function enforce(on,message){
  blocked=on;document.body.classList.toggle('maintenance',on);$('emergencyNotice').hidden=!on;$('emergencyText').textContent=message||'';
@@ -340,7 +340,7 @@ async function policy(){
 $('emergencyUpdate').onclick=()=>{$('checkUpdate').click();policy();};
 policy();setInterval(policy,60000);window.addEventListener('online',policy);document.addEventListener('visibilitychange',()=>{if(!document.hidden)policy();});
 })();
-</script><script type="module" src="./presence.js"></script><script>(function(){const target=Date.parse('2026-12-06T19:00:00+05:00');const clock=document.getElementById('tgsClock');const status=document.getElementById('tgsStatus');const cells=['HOURS','MINUTES','SECONDS'].map(label=>{const box=document.createElement('div');box.style.cssText='background:#111f34;border:1px solid #263b56;border-radius:10px;padding:12px 4px';const n=document.createElement('div');n.style.cssText='color:#65e3ad;font-size:clamp(22px,5vw,36px);font-weight:700;font-variant-numeric:tabular-nums';const t=document.createElement('small');t.textContent=label;box.append(n,t);clock.append(box);return n;});function tick(){const left=Math.max(0,Math.ceil((target-Date.now())/1000));[Math.floor(left/3600),Math.floor(left/60)%60,left%60].forEach((v,i)=>cells[i].textContent=String(v).padStart(2,'0'));status.textContent=left?'A new era of risk management.':'Launch time reached — awaiting official release.';}tick();setInterval(tick,1000);})();</script><a href="./support.html" style="position:fixed;bottom:16px;right:16px;z-index:50;background:#1c3655;color:#eaf2ff;border:1px solid #395778;padding:12px;border-radius:10px;text-decoration:none">Support Center</a><button id="bsBell" aria-label="Notifications" style="position:fixed;bottom:70px;right:16px;z-index:51;background:#1c3655;color:#eaf2ff;border:1px solid #395778;padding:12px;border-radius:10px">🔔 <span id="bsUnread"></span></button><dialog id="bsNotifications" style="background:#111f34;color:#eaf2ff;border:1px solid #395778;border-radius:12px;width:min(85vw,440px);max-height:75vh"><h2>Notifications</h2><button id="bsCloseNotifications">Close</button><p id="bsNotificationStatus" role="status">Connecting…</p><div id="bsNotificationList"></div></dialog><script type="module">
+</script><script type="module" src="./presence.js"></script><script>(function(){const target=Date.parse('2026-12-14T22:00:00+05:00');const clock=document.getElementById('tgsClock');const status=document.getElementById('tgsStatus');const cells=['DAYS','HOURS','MINUTES','SECONDS'].map(label=>{const box=document.createElement('div');box.style.cssText='background:#111f34;border:1px solid #263b56;border-radius:10px;padding:12px 4px';const n=document.createElement('div');n.style.cssText='color:#60a5fa;font-size:clamp(22px,5vw,36px);font-weight:700;font-variant-numeric:tabular-nums';const t=document.createElement('small');t.textContent=label;box.append(n,t);clock.append(box);return n;});function tick(){const left=Math.max(0,Math.ceil((target-Date.now())/1000));[Math.floor(left/86400),Math.floor(left/3600)%24,Math.floor(left/60)%60,left%60].forEach((v,i)=>cells[i].textContent=String(v).padStart(2,'0'));status.textContent=left?'A new era of risk management.':'Launch time reached — awaiting official release.';}tick();setInterval(tick,1000);})();</script><a href="./support.html" style="position:fixed;bottom:16px;right:16px;z-index:50;background:#1c3655;color:#eaf2ff;border:1px solid #395778;padding:12px;border-radius:10px;text-decoration:none">Support Center</a><button id="bsBell" aria-label="Notifications" style="position:fixed;bottom:70px;right:16px;z-index:51;background:#1c3655;color:#eaf2ff;border:1px solid #395778;padding:12px;border-radius:10px">🔔 <span id="bsUnread"></span></button><dialog id="bsNotifications" style="background:#111f34;color:#eaf2ff;border:1px solid #395778;border-radius:12px;width:min(85vw,440px);max-height:75vh"><h2>Notifications</h2><button id="bsCloseNotifications">Close</button><p id="bsNotificationStatus" role="status">Connecting…</p><div id="bsNotificationList"></div></dialog><script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {getDatabase,ref,onValue,query,orderByChild,limitToLast} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js';
 const $=id=>document.getElementById(id),dialog=$('bsNotifications');let items=[],seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem('bs-announcements-seen')||'[]'))}catch{}
