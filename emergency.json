@@ -1,6 +1,6 @@
 {
-  "enabled": false,
-  "minimumVersion": "5.0.20",
-  "message": "",
-  "maintenance": false
+  "enabled": true,
+  "minimumVersion": "5.0.33",
+  "maintenance": true,
+  "message": "BLACK SHIELD — TEMPORARILY CLOSED\n\nWe will relaunch with advanced cTrader and MT5 integration.\n\nA New Era of Risk Management Is Coming."
 }
