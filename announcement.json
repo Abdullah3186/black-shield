@@ -1,6 +1,6 @@
 {
   "id": "maintenance-highlight-001",
-  "enabled": true,
+  "enabled": false,
   "title": "⚠️ BLACK SHIELD — TEMPORARY MAINTENANCE",
   "message": "SERVICE TEMPORARILY UNAVAILABLE\n\nWe are preparing the official TGS BLACK SHIELD MODEL.\n\nThe calculator is temporarily suspended while development is underway.\n\nPlease check back later. Thank you for your patience."
 }
