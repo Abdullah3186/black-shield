@@ -1,11 +1,11 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Black Shield | Support Center</title><link rel="stylesheet" href="./support-chat.css?v=1"></head><body><main><a href="./">Back to calculator</a><h1>Black Shield Support</h1><p role="status" id="status">Connecting…</p><div id="tickets"></div></main><script type="module">
-import {inbox} from './support-chat.js?v=1';
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Black Shield | Support Center</title><link rel="stylesheet" href="./support-chat.css?v=49"></head><body><main><a href="./">Back to calculator</a><h1>Black Shield Support</h1><p role="status" id="status">Connecting…</p><div id="tickets"></div></main><script type="module">
+import {inbox} from './support-chat.js?v=49';
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {getAuth,signInAnonymously,setPersistence,browserLocalPersistence} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import {getDatabase,ref,push,set,onValue,serverTimestamp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js';
 const app=initializeApp({"apiKey":"AIzaSyAmRzKgdy4fjUeILlGaX8XepOUe0JRGDaw","authDomain":"black-shield-458e1.firebaseapp.com","databaseURL":"https://black-shield-458e1-default-rtdb.firebaseio.com","projectId":"black-shield-458e1","appId":"1:165406767425:web:832441bae7224fe5e909c0"},'blackshield-support'),auth=getAuth(app),db=getDatabase(app),$=id=>document.getElementById(id);
 try{await setPersistence(auth,browserLocalPersistence);await auth.authStateReady();const user=auth.currentUser||(await signInAnonymously(auth)).user;const base='supportTickets/'+user.uid;
-const receive=inbox($('tickets'),$('status'),{db,ref,push,set,serverTimestamp,uid:user.uid});
-onValue(ref(db,base),receive,()=>{$('status').textContent='Unable to read tickets. Please reconnect.';$('tickets').replaceChildren()});
+const receive=inbox($('tickets'),$('status'),{db,ref,push,set,serverTimestamp,user,uid:user.uid});
+onValue(ref(db,base),receive,()=>{receive.dispose();$('status').textContent='Unable to read tickets. Please reconnect.';$('tickets').replaceChildren()});
 }catch(e){$('status').textContent='Connection failed: '+(e.code||'unknown')}
 </script></body></html>
