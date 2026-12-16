@@ -75,7 +75,7 @@ function soundController(btn){
 const stamp=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Karachi',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true})
 const clock=ms=>Number.isFinite(ms)&&ms>0&&ms<8640000000000000?stamp.format(ms)+' PKT':'Time unavailable'
 const html=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const opts=(a,v)=>a.map(x=>'<option '+(x===v?'selected':'')+'>'+x+'</option>').join('')
+const opts=(a,v)=>a.map(x=>'<option '+(x===v?'selected':'')+'>'+html(x)+'</option>').join('')
 const states=['Open','In Progress','Resolved'],levels=['Low','Medium','High','Critical']
 const keyOK=k=>typeof k==='string'&&/^[-_A-Za-z0-9]{20}$/.test(k)
 function unpack(value,tag){
@@ -250,7 +250,7 @@ export function inbox(root,statusEl,{db,ref,push,set,runTransaction,serverTimest
  function nameField(){return '<label>Your name<input name="sender" autocomplete="name" maxlength="60" required placeholder="Full name"></label>'}
  function remember(){try{return localStorage.getItem('bs-support-name')||''}catch{return ''}}
  function newForm(){
- thread.innerHTML=`<form class="case">${backBtn}<h3>New support ticket</h3>${nameField()}<label>Category<select name="category">${opts(['Support','Bug','Suggestion'])}</select></label><label>Subject<input name="subject" maxlength="120" required placeholder="What happened?"></label><label>Message<textarea name="body" rows="5" maxlength="1350" required placeholder="Describe the issue and how to reproduce it"></textarea></label><small>Your name is visible to support. Tickets are linked to this browser. Your device type, browser and Black Shield version are included. Never send passwords, API keys or trading credentials.</small><span class="error" role="alert"></span><button class="primary">Submit ticket</button></form>`
+ thread.innerHTML=`<form class="case">${backBtn}<h3>New support ticket</h3>${nameField()}<label>Category<select name="category">${opts(["General Support","Bug Report","Calculation Issue","TGS Model Issue","Account & Broker Connection","Feature Request","Feedback & Suggestions","Other"])}</select></label><label>Subject<input name="subject" maxlength="120" required placeholder="What happened?"></label><label>Message<textarea name="body" rows="5" maxlength="1350" required placeholder="Describe the issue and how to reproduce it"></textarea></label><small>Your name is visible to support. Tickets are linked to this browser. Your device type, browser and Black Shield version are included. Never send passwords, API keys or trading credentials.</small><span class="error" role="alert"></span><button class="primary">Submit ticket</button></form>`
  el('.back').onclick=back
  const form=el('.case');attachment(form);form.elements.sender.value=remember()
  form.onsubmit=e=>{e.preventDefault();submit(form,null)}
