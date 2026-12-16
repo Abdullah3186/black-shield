@@ -20,6 +20,7 @@ async function call(user,c,op,data,id){
  const params=new URLSearchParams(c?{owner:c.owner,ticket:c.id}:{})
  if(id)params.set('id',id)
  const r=await fetch(endpoint+op+'?'+params,{method:'POST',redirect:'error',credentials:'omit',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':op==='upload'?'image/jpeg':'application/json'},body:op==='upload'?data:JSON.stringify(data),signal:AbortSignal.timeout(op==='state'?8500:25000)})
+ if(!r.ok&&op==='state')throw Object.assign(Error('Status check failed.'),{status:r.status})
  if(!r.ok)throw Error(r.status===404?'Screenshot unavailable or expired. Try again shortly.':r.status===429?'Too many requests. Please wait a moment.':'Support service unavailable. Please retry.')
  return op==='image'?r.blob():r.json()
 }
@@ -167,7 +168,10 @@ export function inbox(root,statusEl,{db,ref,push,set,runTransaction,serverTimest
  const info=await call(user,c,'state',{staff:admin,seen,typing:!!c&&Date.now()-lastTyped<4200})
  if(stopped||!root.contains(box))return
  if(c?.key===(open()?current():null)?.key){drawLive(c,info);lastSync=Date.now()}
- }catch{if(!stopped&&root.contains(box)&&Date.now()-lastSync>8500)drawLive(c,null)}
+ }catch(e){if(!stopped&&root.contains(box)&&Date.now()-lastSync>8500){
+ drawLive(c,null)
+ el('[data-online]').textContent+=' · '+(e.status|| (e.name==='TypeError'?'network':e.name==='TimeoutError'?'timeout':'session'))
+ }}
  finally{inFlight=false;schedule(4000)}
  }
  function checkVisible(){
