@@ -15,3 +15,8 @@
 .nc label{display:grid;gap:6px;color:#bed0e8;font-size:14px}.nc input,.nc select,.nc textarea{width:100%;background:#081426;font-size:16px;cursor:auto}.nc input[type=checkbox]{width:19px;height:19px;accent-color:#317df9}
 .nc .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.nc [hidden]{display:none!important}#announcementPanel{margin:30px 0}.nc .statusN{color:#9bc7ff}.nc .emptyN{text-align:center;color:#9fb3d0;padding:30px 12px}
 @media(max-width:650px){.nc .pair{grid-template-columns:1fr}.nc form,.nc .ncard,.nc .feed{padding:12px}.nc h2{font-size:18px}.nc .nh{padding:13px}.nc .actionsN{gap:7px}}
+
+.nc .reactN,.nc .totalN{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid #2b4263;padding-top:12px;width:100%}
+.nc .reactN button{min-width:44px;min-height:42px;padding:6px 10px;border-radius:20px;font-size:18px;background:#0b172a}
+.nc .reactN button[aria-pressed=true]{background:#204e99;border-color:#7bb0ff;box-shadow:0 0 0 1px #7bb0ff}
+.nc .totalN{font-size:14px;color:#c4d9ff;white-space:pre-wrap}
