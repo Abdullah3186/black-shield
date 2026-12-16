@@ -1,0 +1,17 @@
+#bsBell{position:fixed;bottom:75px;right:18px;z-index:51;background:#143465;color:#edf5ff;border:1px solid #4172bb;box-shadow:0 5px 20px #0006;border-radius:50%;width:49px;height:49px;display:grid;place-items:center;padding:0;margin:0}
+#bsUnread:not(:empty){position:absolute;top:-5px;right:-4px;font:700 13px/20px system-ui;color:white;background:#ed394f;border:2px solid #081424;min-width:23px;padding:0 4px;border-radius:16px}
+#bsNotifications{width:min(510px,94vw);background:#0a1120;border:1px solid #304769;color:#eef5ff;border-radius:18px;max-height:85dvh;padding:0;overflow:auto;margin:auto}
+#bsNotifications::backdrop{background:#010714b8;backdrop-filter:blur(4px)}
+.nc,.nc *{box-sizing:border-box;min-width:0}.nc{color:#edf5ff;font:15px/1.55 system-ui,sans-serif;text-align:left;overflow-wrap:anywhere}
+.nc h2,.nc h3,.nc p{margin:0;color:inherit}.nc h2{font-size:21px;letter-spacing:-.5px}.nc h3{font-size:18px;line-height:1.35}.nc p{white-space:pre-wrap}.nc small,.nc time{font-size:13px;color:#acbfdc}
+.nc .nh,.nc .actionsN{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+.nc .nh{position:sticky;top:0;background:#0e1a30;z-index:2;padding:16px 19px;border-bottom:1px solid #253c5c}
+.nc .actionsN{justify-content:flex-start}.nc .stackN{display:grid;gap:14px}.nc .feed{padding:16px}.nc .ncard,.nc form{background:#101d33;border:1px solid #2b4263;padding:18px;border-radius:14px;display:grid;gap:12px}
+.nc .ncard.pinned{border-color:#468bff}.nc .pill{display:inline-flex;align-items:center;border-radius:7px;background:#1d3f75;color:#b0d2ff;font-size:13px;font-weight:650;padding:4px 9px}
+.nc .Important,.nc .danger{color:#ffb2ba;background:#421f33}.nc .Maintenance,.nc .Scheduled{color:#ffdc93;background:#412f18}.nc .Update,.nc .Live{background:#133d38;color:#83e5c7}.nc .Expired{background:#303647;color:#c5cfe0}
+.nc .fresh{color:#7fb6ff;font-weight:bold}.nc a{color:#9ec8ff;text-decoration:underline}.nc img{width:100%;height:auto;max-height:300px;object-fit:contain;background:#091524;border-radius:10px}
+.nc button,.nc input,.nc textarea,.nc select{font:inherit;width:auto;background:#162c4b;color:#eef5ff;border:1px solid #355379;border-radius:9px;padding:9px 12px;cursor:pointer;margin:0}
+.nc button:hover{border-color:#82b9ff}.nc .publish{background:#2467e9;border-color:#4487ff;font-weight:600}.nc button:disabled{opacity:.6;cursor:wait}
+.nc label{display:grid;gap:6px;color:#bed0e8;font-size:14px}.nc input,.nc select,.nc textarea{width:100%;background:#081426;font-size:16px;cursor:auto}.nc input[type=checkbox]{width:19px;height:19px;accent-color:#317df9}
+.nc .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.nc [hidden]{display:none!important}#announcementPanel{margin:30px 0}.nc .statusN{color:#9bc7ff}.nc .emptyN{text-align:center;color:#9fb3d0;padding:30px 12px}
+@media(max-width:650px){.nc .pair{grid-template-columns:1fr}.nc form,.nc .ncard,.nc .feed{padding:12px}.nc h2{font-size:18px}.nc .nh{padding:13px}.nc .actionsN{gap:7px}}

@@ -3,7 +3,7 @@
 <head><script>(function(){try{const p=new URLSearchParams(location.search),key='blackshield-welcome-completed';if(p.get('launch')==='1'){localStorage.setItem(key,'1');p.delete('launch');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash);return;}if(p.get('mini')==='1'||window.top!==window.self)return;if(localStorage.getItem(key)==='1')return;if(['capitalguard_settings_v6','blackshield-manual-preset','blackshield-install-reported','blackshield-dismissed'].some(k=>localStorage.getItem(k)!==null)||Object.keys(localStorage).some(k=>k.startsWith('blackshield-tgs-'))){localStorage.setItem(key,'1');return;}/* Welcome bypassed during maintenance. */}catch(e){/* Storage unavailable: allow calculator access. */}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BLACK SHIELD — Hybrid V5.0.46</title>
+<title>BLACK SHIELD — Hybrid V5.0.47</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#091322;color:#eaf2ff;font-family:Arial,system-ui,sans-serif}
@@ -38,10 +38,10 @@ button:hover{background:#284a72}
 [hidden]{display:none!important}.compact .wrap{max-width:480px;padding:10px}.compact .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.compact .panel{padding:12px;margin-bottom:8px}.compact .hint,.compact #profileNote{display:none}.compact td,.compact th{padding:7px}.compact .sub{margin-bottom:10px}.compact h1{font-size:20px}.compact input,.compact select{font-size:13px;padding:8px}#emergencyNotice{position:fixed;inset:0;z-index:2147483647;margin:0;border:0;border-radius:0;background:#091322;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;overflow:auto}#emergencyNotice[hidden]{display:none!important}#emergencyNotice strong{font-size:clamp(24px,5vw,44px);color:#fbbf24}#emergencyText{white-space:pre-wrap;font-size:clamp(16px,3vw,22px);max-width:680px;line-height:1.7}#emergencyUpdate{font-size:16px;padding:12px 24px}body.maintenance{overflow:hidden}
 </style>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><meta name="theme-color" content="#091322"></head>
-<body><style>#bsTabs{display:flex;gap:8px;padding:12px;justify-content:center}#bsTgs{width:100%;height:calc(100dvh - 65px);border:0}body.maintenance #bsTabs,body.maintenance #bsTgs{display:none!important}body.bs-tgs main{display:none}body.bs-tgs.maintenance main{display:block}</style><div id="bsTabs"><button id="bsOriginal">Lot Size Calculator</button><button id="bsTgsTab">TGS Model</button></div><iframe id="bsTgs" title="TGS Model" hidden></iframe><script>(()=>{const f=document.getElementById('bsTgs');document.getElementById('bsOriginal').onclick=()=>{document.body.classList.remove('bs-tgs');f.hidden=true};document.getElementById('bsTgsTab').onclick=()=>{if(document.body.classList.contains('maintenance'))return;document.body.classList.add('bs-tgs');if(!f.src)f.src='./tgs.html?v=5.0.46';f.hidden=false};})();</script>
+<body><style>#bsTabs{display:flex;gap:8px;padding:12px;justify-content:center}#bsTgs{width:100%;height:calc(100dvh - 65px);border:0}body.maintenance #bsTabs,body.maintenance #bsTgs{display:none!important}body.bs-tgs main{display:none}body.bs-tgs.maintenance main{display:block}</style><div id="bsTabs"><button id="bsOriginal">Lot Size Calculator</button><button id="bsTgsTab">TGS Model</button></div><iframe id="bsTgs" title="TGS Model" hidden></iframe><script>(()=>{const f=document.getElementById('bsTgs');document.getElementById('bsOriginal').onclick=()=>{document.body.classList.remove('bs-tgs');f.hidden=true};document.getElementById('bsTgsTab').onclick=()=>{if(document.body.classList.contains('maintenance'))return;document.body.classList.add('bs-tgs');if(!f.src)f.src='./tgs.html?v=5.0.47';f.hidden=false};})();</script>
 <main class="wrap">
 <h1>BLACK <span style="color:#60a5fa">SHIELD</span></h1>
-<p class="sub">Risk & Lot Size Calculator · Hybrid V5.0.46 · Online + Offline</p>
+<p class="sub">Risk & Lot Size Calculator · Hybrid V5.0.47 · Online + Offline</p>
 
 <aside id="announcement" class="note" hidden role="status" style="margin-bottom:14px"><strong id="announcementTitle"></strong><p id="announcementText" style="white-space:pre-wrap"></p><button id="dismissAnnouncement" type="button">Dismiss</button></aside><div class="actions" style="margin-bottom:14px"><button id="installApp" type="button">Install desktop app</button><button id="miniApp" type="button">Floating calculator</button><button id="fullApp" type="button" hidden>Full dashboard</button><button id="adminApp" type="button">Admin Dashboard</button></div><aside id="emergencyNotice" class="note" hidden style="border-color:#ff7777" role="alert"><strong>BLACK SHIELD — TEMPORARILY CLOSED</strong><p id="emergencyText"></p><div id="tgsLaunch" style="width:min(100%,420px);margin:12px auto 24px"><div style="color:#60a5fa;font-weight:700;letter-spacing:2px">BLACK SHIELD · OFFICIAL RELAUNCH</div><div id="tgsClock" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0"></div><p>16 December 2026 · 10:00 PM PKT</p><p id="tgsStatus" style="color:#60a5fa"></p></div><button id="emergencyUpdate" type="button">Check service status</button></aside><section class="panel">
   <div class="grid">
@@ -230,7 +230,7 @@ $('loadSettings').onclick=()=>{
 <script>
 (()=>{
 const status=document.getElementById('updateStatus'), button=document.getElementById('checkUpdate');
-const VERSION='5.0.46'; let reg, busy=false, reloading=false;
+const VERSION='5.0.47'; let reg, busy=false, reloading=false;
 const local=location.protocol==='file:', supported='serviceWorker' in navigator && !local && window.isSecureContext;
 function show(message){status.textContent=message;}
 async function check(manual=false){
@@ -312,7 +312,7 @@ $('exportReport').onclick=()=>{
  const c=canvas.getContext('2d');if(!c){alert('Image export is not supported in this browser.');return;}
  c.fillStyle='#091322';c.fillRect(0,0,canvas.width,canvas.height);
  c.font='bold 38px Arial';c.fillStyle='#65e3ad';c.fillText('BLACK SHIELD',40,65);
- c.font='20px Arial';c.fillStyle='#b4c5dc';c.fillText('Risk calculation report | V5.0.46',40,100);
+ c.font='20px Arial';c.fillStyle='#b4c5dc';c.fillText('Risk calculation report | V5.0.47',40,100);
  c.fillText(new Date().toLocaleString(),40,132);
  c.font='bold 25px Arial';c.fillStyle='#fff';c.fillText('Symbol: '+symbol.slice(0,40),40,180,920);
  c.font='22px Arial';c.fillText('Account: $'+$('balance').value+'   |   Risk: '+$('risk').value+'%',40,218,920);
@@ -322,7 +322,7 @@ $('exportReport').onclick=()=>{
  const foot=320+rows.length*43;c.fillStyle='#91a8c5';c.font='17px Arial';c.fillText('Estimates only. Verify broker specifications and USD conversion.',40,foot);c.fillText('Spread, commissions, slippage and swap are excluded.',40,foot+26);
  canvas.toBlob(blob=>{if(!blob){alert('Image export failed.');return;}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BLACK-SHIELD-'+symbol.replace(/[^a-z0-9_-]/gi,'_')+'-report.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);},'image/png');
 };
-const version='5.0.46';
+const version='5.0.47';
 function older(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){if(x[i]!==y[i])return x[i]<y[i];}return false;}
 function enforce(on,message){
  blocked=on;document.body.classList.toggle('maintenance',on);$('emergencyNotice').hidden=!on;$('emergencyText').textContent=message||'';
@@ -340,14 +340,14 @@ async function policy(){
 $('emergencyUpdate').onclick=()=>{$('checkUpdate').click();policy();};
 policy();setInterval(policy,60000);window.addEventListener('online',policy);document.addEventListener('visibilitychange',()=>{if(!document.hidden)policy();});
 })();
-</script><script type="module" src="./presence.js"></script><script>(function(){const target=Date.parse('2026-12-16T22:00:00+05:00');const clock=document.getElementById('tgsClock');const status=document.getElementById('tgsStatus');const cells=['DAYS','HOURS','MINUTES','SECONDS'].map(label=>{const box=document.createElement('div');box.style.cssText='background:#111f34;border:1px solid #263b56;border-radius:10px;padding:12px 4px';const n=document.createElement('div');n.style.cssText='color:#60a5fa;font-size:clamp(22px,5vw,36px);font-weight:700;font-variant-numeric:tabular-nums';const t=document.createElement('small');t.textContent=label;box.append(n,t);clock.append(box);return n;});function tick(){const left=Math.max(0,Math.ceil((target-Date.now())/1000));[Math.floor(left/86400),Math.floor(left/3600)%24,Math.floor(left/60)%60,left%60].forEach((v,i)=>cells[i].textContent=String(v).padStart(2,'0'));status.textContent=left?'A new era of risk management.':'Launch time reached — awaiting official release.';}tick();setInterval(tick,1000);})();</script><a href="./support.html" style="position:fixed;bottom:16px;right:16px;z-index:50;background:#1c3655;color:#eaf2ff;border:1px solid #395778;padding:12px;border-radius:10px;text-decoration:none">Support Center</a><button id="bsBell" aria-label="Notifications" style="position:fixed;bottom:70px;right:16px;z-index:51;background:#1c3655;color:#eaf2ff;border:1px solid #395778;padding:12px;border-radius:10px">🔔 <span id="bsUnread"></span></button><dialog id="bsNotifications" style="background:#111f34;color:#eaf2ff;border:1px solid #395778;border-radius:12px;width:min(85vw,440px);max-height:75vh"><h2>Notifications</h2><button id="bsCloseNotifications">Close</button><p id="bsNotificationStatus" role="status">Connecting…</p><div id="bsNotificationList"></div></dialog><script type="module">
+</script><script type="module" src="./presence.js"></script><script>(function(){const target=Date.parse('2026-12-16T22:00:00+05:00');const clock=document.getElementById('tgsClock');const status=document.getElementById('tgsStatus');const cells=['DAYS','HOURS','MINUTES','SECONDS'].map(label=>{const box=document.createElement('div');box.style.cssText='background:#111f34;border:1px solid #263b56;border-radius:10px;padding:12px 4px';const n=document.createElement('div');n.style.cssText='color:#60a5fa;font-size:clamp(22px,5vw,36px);font-weight:700;font-variant-numeric:tabular-nums';const t=document.createElement('small');t.textContent=label;box.append(n,t);clock.append(box);return n;});function tick(){const left=Math.max(0,Math.ceil((target-Date.now())/1000));[Math.floor(left/86400),Math.floor(left/3600)%24,Math.floor(left/60)%60,left%60].forEach((v,i)=>cells[i].textContent=String(v).padStart(2,'0'));status.textContent=left?'A new era of risk management.':'Launch time reached — awaiting official release.';}tick();setInterval(tick,1000);})();</script><a href="./support.html" style="position:fixed;bottom:16px;right:16px;z-index:50;background:#1c3655;color:#eaf2ff;border:1px solid #395778;padding:12px;border-radius:10px;text-decoration:none">Support Center</a><link rel="stylesheet" href="./notices.css?v=47">
+<button id="bsBell" type="button" aria-label="Notifications"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-3 6-3 8h18c0-2-3-2-3-8M10 20q2 3 4 0"/></svg><span id="bsUnread"></span></button>
+<dialog class="nc" id="bsNotifications" aria-label="Notifications"><div class="nh"><div><h2>Notifications</h2><small id="bsNotificationStatus" role="status">Connecting…</small></div><button id="bsCloseNotifications" type="button">Close</button></div><div class="feed stackN" id="bsNotificationList"></div></dialog>
+<script type="module">
+import {notices} from './notices.js?v=47';
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
-import {getDatabase,ref,onValue,query,orderByChild,limitToLast} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js';
-const $=id=>document.getElementById(id),dialog=$('bsNotifications');let items=[],seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem('bs-announcements-seen')||'[]'))}catch{}
-function render(){const list=$('bsNotificationList');list.replaceChildren();for(const [id,v] of items){const a=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p');h.textContent=v.title;p.textContent=v.message;p.style.whiteSpace='pre-wrap';p.style.overflowWrap='anywhere';a.append(h,p);list.append(a)}$('bsUnread').textContent=String(items.filter(([id])=>!seen.has(id)).length||'');}
-function mark(){for(const [id] of items)seen.add(id);try{localStorage.setItem('bs-announcements-seen',JSON.stringify([...seen].slice(-500)))}catch{}render()}
-$('bsBell').onclick=()=>{dialog.showModal();mark()};$('bsCloseNotifications').onclick=()=>dialog.close();
+import {getDatabase,ref,onValue} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js';
 const db=getDatabase(initializeApp({"apiKey":"AIzaSyAmRzKgdy4fjUeILlGaX8XepOUe0JRGDaw","authDomain":"black-shield-458e1.firebaseapp.com","databaseURL":"https://black-shield-458e1-default-rtdb.firebaseio.com","projectId":"black-shield-458e1","appId":"1:165406767425:web:832441bae7224fe5e909c0"},'blackshield-notifications'));
-onValue(query(ref(db,'announcements'),orderByChild('createdAt'),limitToLast(50)),snap=>{items=[];snap.forEach(s=>items.unshift([s.key,s.val()]));$('bsNotificationStatus').textContent=items.length?'Latest announcements':'No announcements yet';if(dialog.open)mark();else render()},()=>{$('bsNotificationStatus').textContent='Notifications unavailable. Check your connection.'});
-</script></body>
-</html>
+
+notices({db,ref,onValue})
+</script></body></html>
