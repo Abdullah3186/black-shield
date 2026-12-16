@@ -55,18 +55,50 @@ export function notices(api){
  bell.setAttribute('aria-label','Notifications, '+n+' unread')
  status.textContent=live.length?(n?n+' unread':'All caught up'):'No active announcements'
  }
- async function record(id){
- if(!seed||queued.has(id))return
- try{
- const key='bs-counted:'+id
- if(localStorage.getItem(key))return
- queued.add(id)
+ const reactions=[['like','👍','Like'],['love','❤️','Love'],['celebrate','🎉','Celebrate']]
+ const sending=new Set()
+ const stored=k=>{try{return localStorage.getItem(k)||''}catch{return ''}}
+ async function identity(id){
  const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(seed+'|'+id))
- const viewer=Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')
- const res=await metric({op:'seen',id,viewer})
- if(res.ok)localStorage.setItem(key,'1')
- }catch{}finally{queued.delete(id)}
+ return Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')
  }
+ async function record(id,op='seen'){
+ const key=(op==='seen'?'bs-counted:':'bs-reach:')+id
+ if(!seed||queued.has(key)||stored(key))return
+ queued.add(key)
+ try{
+ const res=await metric({op,id,viewer:await identity(id)})
+ if(res.ok)localStorage.setItem(key,'1')
+ }catch{}finally{queued.delete(key)}
+ }
+ function controls(node,note=''){
+ const id=node.dataset.id,chosen=stored('bs-reaction:'+id)
+ let bar=node.querySelector('.reactN')
+ if(!bar){bar=document.createElement('div');bar.className='reactN';node.append(bar)}
+ bar.innerHTML=reactions.map(([key,icon,label])=>'<button type="button" aria-label="'+label+'" title="'+label+'" aria-pressed="'+(key===chosen)+'" data-choice="'+key+'" '+(sending.has(id)?'disabled':'')+'>'+icon+'</button>').join('')+'<small role="status">'+esc(note)+'</small>'
+ }
+ list.onclick=async e=>{
+ const b=e.target.closest('[data-choice]');if(!b)return
+ const node=b.closest('article'),id=node.dataset.id,k='bs-reaction:'+id
+ if(sending.has(id))return
+ if(!seed){controls(node,'Enable browser storage to react.');return}
+ const choice=stored(k)===b.dataset.choice?'':b.dataset.choice
+ sending.add(id);controls(node,'Saving…')
+ let msg
+ try{
+ const res=await metric({op:'reaction',id,viewer:await identity(id),choice})
+ if(!res.ok)throw Error()
+ localStorage.setItem(k,choice)
+ msg=choice?'Saved':'Removed'
+ }catch{msg='Could not save. Try again.'}
+ await new Promise(resolve=>setTimeout(resolve,1100))
+ sending.delete(id)
+ for(const item of list.querySelectorAll('article'))if(item.dataset.id===id)controls(item,msg)
+ }
+ function reach(){
+ if(!document.hidden)live.forEach(a=>record(a.id,'reach'))
+ }
+ window.addEventListener('online',reach)
  function render(){
  observer?.disconnect();displayed.clear()
  list.innerHTML=live.map(a=>card(a,Date.now(),false,!seen.has(signature(a)))).join('')||'<div class="emptyN">New announcements will appear here.</div>'
@@ -85,12 +117,12 @@ export function notices(api){
  },750)
  }
  },{root:dialog,threshold:[0,.05,.25,.5,1]})
- list.querySelectorAll('article').forEach(node=>observer.observe(node))
+ list.querySelectorAll('article').forEach(node=>{controls(node);observer.observe(node)})
  }
  bell.onclick=()=>{dialog.showModal();dialog.scrollTop=0;render()}
  get('bsCloseNotifications').onclick=()=>dialog.close()
  dialog.onclose=()=>{observer?.disconnect();displayed.clear()}
- subscribe(api,(items,n)=>{live=items.filter(a=>phase(a,n)==='Live').sort(sortFeed);update();render()},()=>{live=[];render();badge.textContent='';status.textContent='Notifications unavailable'})
+ subscribe(api,(items,n)=>{live=items.filter(a=>phase(a,n)==='Live').sort(sortFeed);reach();update();render()},()=>{live=[];render();badge.textContent='';status.textContent='Notifications unavailable'})
 }
 export function manage(root,api){
  const {db,ref,push,set,serverTimestamp,user}=api
@@ -108,7 +140,7 @@ export function manage(root,api){
  <div data-sample hidden></div></form>
  <p role="status" class="statusN">Loading announcements…</p>
  <div class="actionsN"><select data-filter aria-label="Filter announcements"><option>All announcements</option><option>Live</option><option>Scheduled</option><option>Expired</option></select><button data-refresh>Refresh counts</button></div>
- <small>Seen counts distinct browsers per announcement. Counts may take a minute to update.</small><div class="stackN" data-feed></div>`
+ <small>Read % = browsers that viewed the notice ÷ browsers that loaded it since tracking began. Seen includes earlier views. Each browser can react once. Updates may take a minute.</small><div class="stackN" data-feed></div>`
  const $=s=>root.querySelector(s),form=$('form'),f=form.elements,feed=$('[data-feed]'),status=$('.statusN'),sample=$('[data-sample]'),filter=$('[data-filter]')
  let rows=[],editing=null,busy=false,closed=false,seq=0,ready=false,counts=new Map()
  const note=x=>{if(!closed)status.textContent=x}
@@ -133,16 +165,20 @@ export function manage(root,api){
  if(pack(a).length>3000)throw Error('Shorten the message or links before saving.')
  }
  function showCounts(){
- feed.querySelectorAll('article').forEach(node=>{const n=counts.get(node.dataset.id);node.querySelector('[data-total]').textContent=typeof n==='number'?'Seen · '+n:n||'Checking views…'})
+ feed.querySelectorAll('article').forEach(node=>{const n=counts.get(node.dataset.id);const box=node.querySelector('[data-total]')
+ if(!n||typeof n==='string'){box.textContent=n||'Checking views…';return}
+ const pct=n.reached?Number((100*n.opened/n.reached).toFixed(1))+'%':'—'
+ box.className='totalN'
+ box.textContent='Seen '+n.seen+'  ·  Read '+pct+' ('+n.opened+'/'+n.reached+')  ·  👍 '+n.votes.like+'   ❤️ '+n.votes.love+'   🎉 '+n.votes.celebrate})
  }
  async function refresh(){
  const id=++seq,ids=Array.from(feed.querySelectorAll('article'),n=>n.dataset.id)
  for(let i=0;i<ids.length;i+=15){
  const batch=ids.slice(i,i+15)
  try{
- const out=await metric({op:'counts',ids:batch},user)
+ const out=await metric({op:'stats',ids:batch},user)
  if(closed||id!==seq)return
- for(const k of batch)counts.set(k,Number.isSafeInteger(out[k])?out[k]:'Count unavailable')
+ for(const k of batch)counts.set(k,Number.isSafeInteger(out[k]?.reached)?out[k]:'Count unavailable')
  }catch{if(closed||id!==seq)return;batch.forEach(k=>counts.set(k,'Count unavailable'))}
  showCounts()
  }
