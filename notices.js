@@ -102,8 +102,8 @@ export function manage(root,api){
  <label>Message<textarea name="body" rows="4" maxlength="3000" required placeholder="What should users know?"></textarea></label>
  <div class="pair"><label>Publish at (blank for now)<input type="datetime-local" name="start"></label><label>Expire at (optional)<input type="datetime-local" name="end"></label></div>
  <small>Scheduled messages are filtered in the app. Only enter public information.</small>
- <label>Image URL (optional)<input type="url" name="image" maxlength="700" placeholder="https://…"></label>
- <div class="pair"><label>Link (optional)<input name="link" type="url" maxlength="700" placeholder="https://…"></label><label>Link text<input name="label" maxlength="55" placeholder="Open link"></label></div>
+ <small>Only title and message are required. You can leave all three fields below blank.</small><label>Image URL (optional)<input type="url" name="image" maxlength="700" placeholder="https://…"></label>
+ <div class="pair"><label>Link (optional)<input name="link" type="url" maxlength="700" placeholder="https://…"></label><label>Link text (optional)<input name="label" maxlength="55" placeholder="Open link"></label></div>
  <small data-budget></small><div class="actionsN"><button type="submit" class="publish">Publish now</button><button type="button" data-preview>Preview</button><button type="button" data-cancel hidden>Cancel edit</button></div>
  <div data-sample hidden></div></form>
  <p role="status" class="statusN">Loading announcements…</p>
@@ -116,7 +116,7 @@ export function manage(root,api){
  return 'BSN1:'+JSON.stringify({body:a.body,type:a.type,pin:a.pin,start:a.start,end:a.end,image:a.image,link:a.link,label:a.label,created:a.created,rev:a.revision})
  }
  function draft(){
- return {title:f.headline.value.trim(),body:f.body.value.trim(),type:f.kind.value,pin:f.pin.checked,start:pkt(f.start.value),end:pkt(f.end.value),image:url(f.image.value),link:url(f.link.value),label:f.label.value.trim()||'Open link',created:editing?.created||0,revision:editing?.revision||''}
+ return {title:f.headline.value.trim(),body:f.body.value.trim(),type:f.kind.value,pin:f.pin.checked,start:pkt(f.start.value),end:pkt(f.end.value),image:url(f.image.value),link:url(f.link.value),label:f.link.value.trim()?(f.label.value.trim()||'Open link'):'',created:editing?.created||0,revision:editing?.revision||''}
  }
  function changed(){
  const a=draft(),left=3000-pack({...a,revision:'1234567890123'}).length
@@ -185,7 +185,7 @@ export function manage(root,api){
  case 'delete':if(confirm('Delete “'+a.title+'” for all users?'))write(a,true);break
  case 'pin':write({...a,pin:!a.pin});break
  case 'edit':
- editing=a;f.headline.value=a.title;f.body.value=a.body;f.kind.value=a.type;f.pin.checked=a.pin;f.start.value=inputDate(a.start);f.end.value=inputDate(a.end);f.image.value=a.image;f.link.value=a.link;f.label.value=a.label
+ editing=a;f.headline.value=a.title;f.body.value=a.body;f.kind.value=a.type;f.pin.checked=a.pin;f.start.value=inputDate(a.start);f.end.value=inputDate(a.end);f.image.value=a.image;f.link.value=a.link;f.label.value=a.link?a.label:''
  $('[data-cancel]').hidden=false;changed();form.scrollIntoView({block:'start'});f.headline.focus({preventScroll:true});note('Editing announcement')
  }
  }
